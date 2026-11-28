@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nero Finance – Бързи кредити</title>
+    <meta name="description" content="Nero Finance – бързи кредити в жк Дружба 2, София. Доверие в най-сигурните ръце.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-900: #0B1426;
+            --navy-800: #111D36;
+            --navy-700: #14213D;
+            --navy-600: #1C2F57;
+            --gold: #C9A45C;
+            --gold-light: #E3C58A;
+            --white: #FFFFFF;
+            --text-soft: #C8D0E0;
+            --danger: #E57373;
+            --ok: #7CC69B;
+            --radius: 14px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "Inter", system-ui, sans-serif;
+            background: var(--navy-900);
+            color: var(--white);
+            line-height: 1.6;
+        }
+        h1, h2, h3, .serif { font-family: "Playfair Display", Georgia, serif; }
+        a { color: var(--gold); text-decoration: none; }
+        .container { width: min(1120px, 92%); margin: 0 auto; }
+        .gold { color: var(--gold); }
+
+        /* ---------- Хедър ---------- */
+        header {
+            position: sticky; top: 0; z-index: 10;
+            background: rgba(11, 20, 38, .92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(201, 164, 92, .25);
+        }
+        .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; }
+        .brand { display: flex; align-items: center; gap: 12px; color: var(--white); }
+        .brand img, .brand svg { height: 46px; width: auto; }
+        .brand-name { font-family: "Playfair Display", serif; font-size: 1.35rem; letter-spacing: .08em; line-height: 1.1; }
+        .brand-name small { display: block; font-size: .7rem; letter-spacing: .35em; color: var(--gold); }
+        .nav-links { display: flex; gap: 26px; }
+        .nav-links a { color: var(--text-soft); font-size: .95rem; }
+        .nav-links a:hover { color: var(--gold); }
+        .phone-btn {
+            border: 1px solid var(--gold); color: var(--gold);
+            padding: 8px 18px; border-radius: 999px; font-weight: 600; white-space: nowrap;
+        }
+        .phone-btn:hover { background: var(--gold); color: var(--navy-900); }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            background:
+                radial-gradient(ellipse at 70% 40%, rgba(40, 70, 130, .55), transparent 60%),
+                linear-gradient(180deg, var(--navy-700), var(--navy-900));
+            padding: 90px 0 80px;
+        }
+        .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+        .hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.05; letter-spacing: .02em; }
+        .hero .slogan { font-size: 1.35rem; color: var(--gold); margin: 18px 0 28px; font-family: "Playfair Display", serif; font-style: italic; }
+        .ticks { list-style: none; display: grid; gap: 10px; margin-bottom: 34px; }
+        .ticks li::before { content: "✓"; color: var(--gold); font-weight: 700; margin-right: 10px; }
+        .btn {
+            display: inline-block; border: none; cursor: pointer;
+            background: linear-gradient(180deg, var(--gold-light), var(--gold));
+            color: var(--navy-900); font-weight: 600; font-size: 1rem;
+            padding: 14px 30px; border-radius: 999px;
+            box-shadow: 0 6px 20px rgba(201, 164, 92, .25);
+        }
+        .btn:hover { filter: brightness(1.07); }
+        .btn:disabled { opacity: .6; cursor: wait; }
+
+        /* ---------- Карти ---------- */
+        .card {
+            background: linear-gradient(180deg, rgba(28, 47, 87, .65), rgba(17, 29, 54, .85));
+            border: 1px solid rgba(201, 164, 92, .3);
+            border-radius: var(--radius);
+            padding: 28px;
+        }
+        section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 44px; }
+        .section-title h2 { font-size: 2.3rem; }
+        .section-title p { color: var(--text-soft); }
+        .divider { width: 70px; height: 2px; background: var(--gold); margin: 14px auto; }
+
+        /* ---------- Калкулатор ---------- */
+        .calc label { display: block; font-size: .9rem; color: var(--text-soft); margin: 16px 0 6px; }
+        .calc select, .form input, .form select {
+            width: 100%; padding: 12px 14px; border-radius: 10px;
+            border: 1px solid rgba(201, 164, 92, .35);
+            background: var(--navy-900); color: var(--white); font: inherit;
+        }
+        .range-row { display: flex; justify-content: space-between; align-items: baseline; }
+        .range-row strong { font-size: 1.3rem; color: var(--gold); }
+        input[type=range] { width: 100%; accent-color: var(--gold); }
+        .quote { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(201, 164, 92, .25); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .quote div span { display: block; font-size: .8rem; color: var(--text-soft); }
+        .quote div strong { font-size: 1.4rem; }
+        .quote .big strong { color: var(--gold); font-size: 2rem; }
+        .promo-badge { grid-column: 1 / -1; background: rgba(201, 164, 92, .15); color: var(--gold-light); padding: 8px 12px; border-radius: 8px; font-size: .9rem; }
+
+        /* ---------- Продукти и промоции ---------- */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+        .product h3 { font-size: 1.45rem; margin-bottom: 6px; }
+        .product p { color: var(--text-soft); min-height: 52px; }
+        .facts { list-style: none; margin-top: 16px; display: grid; gap: 6px; font-size: .95rem; }
+        .facts b { color: var(--gold); }
+        .promos { background: var(--navy-800); }
+        .promo { border-left: 3px solid var(--gold); }
+        .promo h3 { color: var(--gold); }
+        .promo small { color: var(--text-soft); }
+
+        /* ---------- Форма ---------- */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form label { font-size: .85rem; color: var(--text-soft); display: block; margin-bottom: 4px; }
+        .form .full { grid-column: 1 / -1; }
+        .form-msg { margin-top: 16px; padding: 12px 16px; border-radius: 10px; display: none; }
+        .form-msg.ok { display: block; background: rgba(124, 198, 155, .15); color: var(--ok); }
+        .form-msg.err { display: block; background: rgba(229, 115, 115, .15); color: var(--danger); }
+
+        /* ---------- Контакти / футър ---------- */
+        .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; text-align: center; }
+        .contacts .card strong { display: block; color: var(--gold); font-size: 1.2rem; margin-top: 6px; }
+        footer { border-top: 1px solid rgba(201, 164, 92, .25); padding: 30px 0; color: var(--text-soft); font-size: .82rem; }
+        footer p + p { margin-top: 8px; }
+
+        @media (max-width: 860px) {
+            .hero-grid, .form-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav">
+        <a href="#" class="brand">
+            <!-- Сложете логото като static/img/logo.png. Ако го няма, се показва този щит. -->
+            <img src="img/logo.png" alt="Nero Finance"
+                 onerror="this.replaceWith(document.getElementById('shield-tpl').content.cloneNode(true))">
+            <span class="brand-name">NERO<small>FINANCE</small></span>
+        </a>
+        <nav class="nav-links">
+            <a href="#calculator">Калкулатор</a>
+            <a href="#products">Продукти</a>
+            <a href="#promotions">Промоции</a>
+            <a href="#apply">Кандидатствай</a>
+            <a href="#contacts">Контакти</a>
+        </nav>
+        <a class="phone-btn" href="tel:+359877988988">0877 988 988</a>
+    </div>
+</header>
+
+<template id="shield-tpl">
+    <svg viewBox="0 0 40 46" aria-hidden="true">
+        <path d="M20 2 L37 8 V22 C37 33 29 41 20 44 C11 41 3 33 3 22 V8 Z"
+              fill="none" stroke="#C9A45C" stroke-width="2.5"/>
+        <text x="20" y="29" text-anchor="middle" font-family="Playfair Display, serif"
+              font-size="16" fill="#C9A45C">N</text>
+    </svg>
+</template>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <h1>БЪРЗИ<br>КРЕДИТИ</h1>
+            <p class="slogan">Доверие в най-сигурните ръце</p>
+            <ul class="ticks">
+                <li>Отговор до 10 минути</li>
+                <li>Без скрити такси – виждате точната вноска предварително</li>
+                <li>Лично обслужване в офиса ни в жк Дружба 2</li>
+            </ul>
+            <a href="#apply" class="btn">Кандидатствай сега</a>
+        </div>
+
+        <!-- ================= КАЛКУЛАТОР ================= -->
+        <div class="card calc" id="calculator">
+            <h3 class="serif" style="font-size:1.5rem">Изчисли вноската си</h3>
+
+            <label for="calc-product">Кредит</label>
+            <select id="calc-product"></select>
+
+            <label for="calc-amount">Сума</label>
+            <div class="range-row"><span id="amount-min"></span><strong id="amount-val">—</strong><span id="amount-max"></span></div>
+            <input type="range" id="calc-amount" step="50">
+
+            <label for="calc-term">Срок</label>
+            <div class="range-row"><span id="term-min"></span><strong id="term-val">—</strong><span id="term-max"></span></div>
+            <input type="range" id="calc-term" step="1">
+
+            <div class="quote">
+                <div class="big"><span>Месечна вноска</span><strong id="q-monthly">—</strong></div>
+                <div><span>Общо за връщане</span><strong id="q-total">—</strong></div>
+                <div><span>Годишна лихва</span><strong id="q-rate">—</strong></div>
+                <div><span>Срок</span><strong id="q-term">—</strong></div>
+                <div class="promo-badge" id="q-promo" hidden></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ПРОДУКТИ ================= -->
+<section id="products">
+    <div class="container">
+        <div class="section-title">
+            <h2>Нашите кредити</h2>
+            <div class="divider"></div>
+            <p>Изберете решението, което ви подхожда</p>
+        </div>
+        <div class="grid-3" id="product-list"></div>
+    </div>
+</section>
+
+<!-- ================= ПРОМОЦИИ ================= -->
+<section id="promotions" class="promos">
+    <div class="container">
+        <div class="section-title">
+            <h2>Актуални промоции</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="grid-3" id="promo-list"></div>
+    </div>
+</section>
+
+<!-- ================= ЗАЯВКА ================= -->
+<section id="apply">
+    <div class="container" style="max-width:760px">
+        <div class="section-title">
+            <h2>Онлайн заявка</h2>
+            <div class="divider"></div>
+            <p>Попълнете формата и ще ви се обадим до 10 минути в работно време</p>
+        </div>
+        <form class="card form" id="apply-form" novalidate>
+            <div class="form-grid">
+                <div><label for="f-first">Име</label><input id="f-first" name="firstName" required></div>
+                <div><label for="f-last">Фамилия</label><input id="f-last" name="lastName" required></div>
+                <div><label for="f-phone">Телефон</label><input id="f-phone" name="phone" placeholder="08XXXXXXXX" required></div>
+                <div><label for="f-email">Имейл (по желание)</label><input id="f-email" name="email" type="email"></div>
+                <div class="full"><label for="f-income">Месечен доход (EUR)</label><input id="f-income" name="monthlyIncome" type="number" min="1" required></div>
+                <div><label for="f-product">Кредит</label><select id="f-product" name="productId"></select></div>
+                <div><label for="f-amount">Сума (EUR)</label><input id="f-amount" name="amount" type="number" required></div>
+                <div class="full"><label for="f-term">Срок (месеци)</label><input id="f-term" name="termMonths" type="number" required></div>
+            </div>
+            <label style="margin-top:16px;display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--text-soft)">
+                <input type="checkbox" id="f-consent" style="width:auto;margin-top:4px">
+                Съгласен/на съм Nero Finance да обработва личните ми данни с цел разглеждане на заявката.
+            </label>
+            <div style="margin-top:22px;text-align:center"><button class="btn" type="submit" id="f-submit">Изпрати заявка</button></div>
+            <div class="form-msg" id="form-msg"></div>
+        </form>
+    </div>
+</section>
+
+<!-- ================= КОНТАКТИ ================= -->
+<section id="contacts" class="promos">
+    <div class="container">
+        <div class="section-title"><h2>Заповядайте в офиса</h2><div class="divider"></div></div>
+        <div class="contacts">
+            <div class="card">Телефон<strong><a href="tel:+359877988988">0877 988 988</a></strong></div>
+            <div class="card">Адрес<strong>жк Дружба 2, бл. 228, вх. А</strong>София</div>
+            <div class="card">Имейл<strong><a href="mailto:office@nerofinance.com">office@nerofinance.com</a></strong></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p id="rep-example">Представителен пример: зарежда се…</p>
+        <p>Данните на сайта са примерни и са част от учебен проект. Окончателните условия се определят в
+            индивидуалния договор след преценка на кредитоспособността.</p>
+        <p>© <span id="year"></span> Nero Finance. Всички права запазени.</p>
+    </div>
+</footer>
+
+<script>
+    const API = "/api";
+    const eur = n => Number(n).toLocaleString("bg-BG", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
+    const $ = id => document.getElementById(id);
+    let products = [];
+
+    // ---------- Зареждане на продуктите ----------
+    async function loadProducts() {
+        const res = await fetch(`${API}/products`);
+        products = await res.json();
+
+        $("product-list").innerHTML = products.map(p => `
+            <div class="card product">
+                <h3>${escapeHtml(p.name)}</h3>
+                <p>${escapeHtml(p.description || "")}</p>
+                <ul class="facts">
+                    <li>Сума: <b>${eur(p.minAmount)} – ${eur(p.maxAmount)}</b></li>
+                    <li>Срок: <b>${p.minTermMonths} – ${p.maxTermMonths} месеца</b></li>
+                    <li>Годишна лихва: <b>от ${p.annualInterestRate}%</b></li>
+                </ul>
+            </div>`).join("");
+
+        const options = products.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("");
+        $("calc-product").innerHTML = options;
+        $("f-product").innerHTML = options;
+        setupSliders();
+        loadRepresentativeExample();
+    }
+
+    async function loadPromotions() {
+        const res = await fetch(`${API}/promotions`);
+        const promos = await res.json();
+        $("promo-list").innerHTML = promos.length ? promos.map(p => `
+            <div class="card promo">
+                <h3>${escapeHtml(p.name)}</h3>
+                <p>${escapeHtml(p.description || "")}</p>
+                <p style="margin-top:10px">−${p.discountPercent}% от лихвата за: ${p.productNames.map(escapeHtml).join(", ")}</p>
+                <small>Валидна до ${new Date(p.validTo).toLocaleDateString("bg-BG")}</small>
+            </div>`).join("")
+            : `<p style="text-align:center;color:var(--text-soft)">В момента няма активни промоции.</p>`;
+    }
+
+    // ---------- Калкулатор ----------
+    function selectedProduct() {
+        return products.find(p => p.id == $("calc-product").value);
+    }
+
+    function setupSliders() {
+        const p = selectedProduct();
+        if (!p) return;
+        const a = $("calc-amount"), t = $("calc-term");
+        a.min = p.minAmount; a.max = p.maxAmount;
+        a.value = Math.round((Number(p.minAmount) + Number(p.maxAmount)) / 2 / 50) * 50;
+        t.min = p.minTermMonths; t.max = p.maxTermMonths;
+        t.value = Math.round((p.minTermMonths + p.maxTermMonths) / 2);
+        $("amount-min").textContent = eur(p.minAmount);
+        $("amount-max").textContent = eur(p.maxAmount);
+        $("term-min").textContent = p.minTermMonths + " м.";
+        $("term-max").textContent = p.maxTermMonths + " м.";
+        updateQuote();
+    }
+
+    let quoteTimer;
+    function updateQuote() {
+        const p = selectedProduct();
+        const amount = $("calc-amount").value, term = $("calc-term").value;
+        $("amount-val").textContent = eur(amount);
+        $("term-val").textContent = term + " мес.";
+        clearTimeout(quoteTimer);
+        quoteTimer = setTimeout(async () => {
+            const res = await fetch(`${API}/products/${p.id}/quote?amount=${amount}&termMonths=${term}`);
+            if (!res.ok) return;
+            const q = await res.json();
+            $("q-monthly").textContent = eur(q.monthlyPayment);
+            $("q-total").textContent = eur(q.totalToRepay);
+            $("q-rate").textContent = q.annualInterestRate + "%";
+            $("q-term").textContent = q.termMonths + " мес.";
+            const badge = $("q-promo");
+            badge.hidden = !q.promotionName;
+            if (q.promotionName) badge.textContent = "Промоция: " + q.promotionName;
+        }, 150);
+    }
+
+    $("calc-product").addEventListener("change", setupSliders);
+    $("calc-amount").addEventListener("input", updateQuote);
+    $("calc-term").addEventListener("input", updateQuote);
+
+    // ---------- Представителен пример (по първия продукт) ----------
+    async function loadRepresentativeExample() {
+        const p = products[0];
+        if (!p) return;
+        const res = await fetch(`${API}/products/${p.id}/quote?amount=${p.minAmount}&termMonths=${p.maxTermMonths}`);
+        if (!res.ok) return;
+        const q = await res.json();
+        $("rep-example").textContent =
+            `Представителен пример: при „${q.productName}“ от ${eur(q.amount)} за ${q.termMonths} мес. ` +
+            `с годишна лихва ${q.annualInterestRate}% месечната вноска е ${eur(q.monthlyPayment)}, ` +
+            `а общата сума за връщане – ${eur(q.totalToRepay)}.`;
+    }
+
+    // ---------- Форма за заявка ----------
+    $("apply-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = $("form-msg");
+        msg.className = "form-msg";
+        if (!$("f-consent").checked) {
+            msg.textContent = "Моля, потвърдете съгласието за обработка на лични данни.";
+            msg.className = "form-msg err";
+            return;
+        }
+        const f = e.target;
+        const body = {
+            client: {
+                firstName: f.firstName.value,
+                lastName: f.lastName.value,
+                phone: f.phone.value.replace(/\s/g, ""),
+                email: f.email.value || null,
+                monthlyIncome: Number(f.monthlyIncome.value)
+            },
+            productId: Number(f.productId.value),
+            amount: Number(f.amount.value),
+            termMonths: Number(f.termMonths.value)
+        };
+        $("f-submit").disabled = true;
+        try {
+            const res = await fetch(`${API}/loans/online-application`, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            if (res.ok) {
+                msg.textContent = `Благодарим ви, ${data.clientName}! Заявка №${data.id} е приета. ` +
+                    `Очаквана вноска: ${eur(data.monthlyPayment)}. Ще се свържем с вас скоро.`;
+                msg.className = "form-msg ok";
+                f.reset();
+            } else {
+                const details = data.fieldErrors ? Object.values(data.fieldErrors).join("; ") : "";
+                msg.textContent = (data.message || "Грешка") + (details ? ": " + details : "");
+                msg.className = "form-msg err";
+            }
+        } catch {
+            msg.textContent = "Няма връзка със сървъра. Опитайте отново или ни се обадете.";
+            msg.className = "form-msg err";
+        } finally {
+            $("f-submit").disabled = false;
+        }
+    });
+
+    function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+    }
+
+    $("year").textContent = new Date().getFullYear();
+    loadProducts().catch(() => $("product-list").innerHTML = "<p>Продуктите не можаха да се заредят.</p>");
+    loadPromotions().catch(() => {});
+</script>
+</body>
+</html>
