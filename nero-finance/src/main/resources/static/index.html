@@ -143,7 +143,6 @@
 <header>
     <div class="container nav">
         <a href="#" class="brand">
-            <!-- Сложете логото като static/img/logo.png. Ако го няма, се показва този щит. -->
             <img src="img/logo.png" alt="Nero Finance"
                  onerror="this.replaceWith(document.getElementById('shield-tpl').content.cloneNode(true))">
             <span class="brand-name">NERO<small>FINANCE</small></span>
@@ -168,7 +167,6 @@
     </svg>
 </template>
 
-<!-- ================= HERO ================= -->
 <section class="hero">
     <div class="container hero-grid">
         <div>
@@ -182,7 +180,6 @@
             <a href="#apply" class="btn">Кандидатствай сега</a>
         </div>
 
-        <!-- ================= КАЛКУЛАТОР ================= -->
         <div class="card calc" id="calculator">
             <h3 class="serif" style="font-size:1.5rem">Изчисли вноската си</h3>
 
@@ -208,7 +205,6 @@
     </div>
 </section>
 
-<!-- ================= ПРОДУКТИ ================= -->
 <section id="products">
     <div class="container">
         <div class="section-title">
@@ -220,7 +216,6 @@
     </div>
 </section>
 
-<!-- ================= ПРОМОЦИИ ================= -->
 <section id="promotions" class="promos">
     <div class="container">
         <div class="section-title">
@@ -231,7 +226,6 @@
     </div>
 </section>
 
-<!-- ================= ЗАЯВКА ================= -->
 <section id="apply">
     <div class="container" style="max-width:760px">
         <div class="section-title">
@@ -260,7 +254,6 @@
     </div>
 </section>
 
-<!-- ================= КОНТАКТИ ================= -->
 <section id="contacts" class="promos">
     <div class="container">
         <div class="section-title"><h2>Заповядайте в офиса</h2><div class="divider"></div></div>
@@ -275,8 +268,7 @@
 <footer>
     <div class="container">
         <p id="rep-example">Представителен пример: зарежда се…</p>
-        <p>Данните на сайта са примерни и са част от учебен проект. Окончателните условия се определят в
-            индивидуалния договор след преценка на кредитоспособността.</p>
+        <p>Окончателните условия се определят в индивидуалния договор след преценка на кредитоспособността.</p>
         <p>© <span id="year"></span> Nero Finance. Всички права запазени.</p>
     </div>
 </footer>
@@ -287,7 +279,7 @@
     const $ = id => document.getElementById(id);
     let products = [];
 
-    // ---------- Зареждане на продуктите ----------
+    // Зареждане на продуктите
     async function loadProducts() {
         const res = await fetch(`${API}/products`);
         products = await res.json();
@@ -323,7 +315,7 @@
             : `<p style="text-align:center;color:var(--text-soft)">В момента няма активни промоции.</p>`;
     }
 
-    // ---------- Калкулатор ----------
+    // Калкулатор
     function selectedProduct() {
         return products.find(p => p.id == $("calc-product").value);
     }
@@ -368,7 +360,7 @@
     $("calc-amount").addEventListener("input", updateQuote);
     $("calc-term").addEventListener("input", updateQuote);
 
-    // ---------- Представителен пример (по първия продукт) ----------
+    // Представителен пример (по първия продукт)
     async function loadRepresentativeExample() {
         const p = products[0];
         if (!p) return;
@@ -381,7 +373,7 @@
             `а общата сума за връщане – ${eur(q.totalToRepay)}.`;
     }
 
-    // ---------- Форма за заявка ----------
+    // Форма за заявка
     $("apply-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const msg = $("form-msg");

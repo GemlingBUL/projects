@@ -7,14 +7,11 @@ import java.math.BigDecimal;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** Unit тест без Spring - проверява само математиката. */
 class InstallmentCalculatorTest {
-
     private final InstallmentCalculator calculator = new InstallmentCalculator();
 
     @Test
     void annuityPaymentMatchesKnownValue() {
-        // 1000 EUR, 12% годишно, 12 месеца -> 88.85 EUR на месец (проверено с финансов калкулатор)
         BigDecimal payment = calculator.monthlyPayment(new BigDecimal("1000"), new BigDecimal("12"), 12);
         assertThat(payment).isEqualByComparingTo("88.85");
     }

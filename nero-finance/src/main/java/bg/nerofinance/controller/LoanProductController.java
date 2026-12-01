@@ -17,7 +17,6 @@ import java.util.List;
 @RequestMapping("/api/products")
 @Tag(name = "Кредитни продукти")
 public class LoanProductController {
-
     private final LoanProductService productService;
 
     public LoanProductController(LoanProductService productService) {

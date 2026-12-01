@@ -2,9 +2,7 @@ package bg.nerofinance.exception;
 
 import org.springframework.http.HttpStatus;
 
-/** Нарушено бизнес правило (напр. сума извън лимита на продукта) -> по подразбиране HTTP 400. */
 public class BusinessException extends RuntimeException {
-
     private final HttpStatus status;
 
     public BusinessException(String message) {

@@ -23,10 +23,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.when;
 
-/** Unit тестове на бизнес правилата с Mockito (без база данни). */
 @ExtendWith(MockitoExtension.class)
 class LoanServiceTest {
-
     @Mock LoanRepository loanRepository;
     @Mock PaymentRepository paymentRepository;
     @Mock ClientService clientService;
@@ -60,7 +58,7 @@ class LoanServiceTest {
 
     @Test
     void approveAcceptsWhenPaymentIsUnder40PercentOfIncome() {
-        loan.setMonthlyPayment(new BigDecimal("340.02")); // 40% от 1000 = 400
+        loan.setMonthlyPayment(new BigDecimal("340.02"));
         when(loanRepository.findById(10L)).thenReturn(Optional.of(loan));
 
         LoanResponse result = loanService.approve(10L);
@@ -83,7 +81,7 @@ class LoanServiceTest {
     void cannotDisburseLoanThatIsNotApproved() {
         loan.setMonthlyPayment(new BigDecimal("340.02"));
         when(cashDeskService.lockMain()).thenReturn(new CashDesk(CashDesk.MAIN, new BigDecimal("5000")));
-        when(loanRepository.findById(10L)).thenReturn(Optional.of(loan)); // статус SUBMITTED
+        when(loanRepository.findById(10L)).thenReturn(Optional.of(loan));
 
         assertThatThrownBy(() -> loanService.disburse(10L))
                 .isInstanceOf(BusinessException.class)
@@ -99,7 +97,7 @@ class LoanServiceTest {
         when(loanRepository.findById(10L)).thenReturn(Optional.of(loan));
 
         assertThatThrownBy(() -> loanService.disburse(10L)).isInstanceOf(InsufficientCashException.class);
-        assertThat(desk.getBalance()).isEqualByComparingTo("999.99"); // касата не е пипната
+        assertThat(desk.getBalance()).isEqualByComparingTo("999.99");
     }
 
     @Test

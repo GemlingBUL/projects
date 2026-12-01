@@ -5,10 +5,8 @@ import bg.nerofinance.dto.ClientResponse;
 import bg.nerofinance.entity.Client;
 import org.springframework.stereotype.Component;
 
-/** Превръща Client <-> DTO. Така Entity класовете никога не излизат директно през API-то. */
 @Component
 public class ClientMapper {
-
     public Client toEntity(ClientRequest request) {
         return new Client(
                 request.firstName().trim(),
@@ -36,7 +34,6 @@ public class ClientMapper {
                 client.getMonthlyIncome());
     }
 
-    /** +359877988988 и 0877988988 са един и същ номер - пазим ги винаги във формат 08... */
     public static String normalizePhone(String phone) {
         String p = phone.trim();
         return p.startsWith("+359") ? "0" + p.substring(4) : p;

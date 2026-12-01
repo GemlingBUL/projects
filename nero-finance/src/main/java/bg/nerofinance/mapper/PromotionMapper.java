@@ -9,7 +9,6 @@ import java.util.List;
 
 @Component
 public class PromotionMapper {
-
     public PromotionResponse toResponse(Promotion promotion) {
         List<String> productNames = promotion.getProducts().stream()
                 .map(LoanProduct::getName)

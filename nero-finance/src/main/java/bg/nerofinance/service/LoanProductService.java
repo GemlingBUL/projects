@@ -21,7 +21,6 @@ import java.util.Optional;
 
 @Service
 public class LoanProductService {
-
     private final LoanProductRepository productRepository;
     private final PromotionRepository promotionRepository;
     private final LoanProductMapper productMapper;
@@ -55,7 +54,6 @@ public class LoanProductService {
         return productMapper.toResponse(product);
     }
 
-    /** Не трием продукти (има кредити по тях), а ги деактивираме. */
     @Transactional
     public void deactivate(Long id) {
         getEntity(id).setActive(false);
@@ -73,7 +71,6 @@ public class LoanProductService {
         return productMapper.toResponse(getEntity(id));
     }
 
-    /** Кредитен калкулатор: каква ще е вноската, като се вземе предвид активната промоция. */
     @Transactional(readOnly = true)
     public QuoteResponse quote(Long productId, BigDecimal amount, int termMonths) {
         LoanProduct product = getEntity(productId);

@@ -6,7 +6,6 @@ import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
 
-/** Сума - използва се за плащане по кредит и за захранване на касата. */
 public record AmountRequest(
         @NotNull(message = "Сумата е задължителна")
         @Positive(message = "Сумата трябва да е положителна")

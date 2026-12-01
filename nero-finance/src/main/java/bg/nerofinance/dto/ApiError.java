@@ -3,7 +3,6 @@ package bg.nerofinance.dto;
 import java.time.LocalDateTime;
 import java.util.Map;
 
-/** Единен формат на всички грешки, които API-то връща. */
 public record ApiError(
         LocalDateTime timestamp,
         int status,

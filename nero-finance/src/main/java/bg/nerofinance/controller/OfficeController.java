@@ -16,12 +16,10 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Каса и отчети за офиса. */
 @RestController
 @RequestMapping("/api/office")
 @Tag(name = "Офис: каса и отчети")
 public class OfficeController {
-
     private final CashDeskService cashDeskService;
     private final ClientService clientService;
     private final LoanService loanService;

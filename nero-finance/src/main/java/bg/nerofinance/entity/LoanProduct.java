@@ -6,11 +6,9 @@ import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Set;
 
-/** Кредитен продукт, напр. "Кредит до заплата". */
 @Entity
 @Table(name = "loan_products")
 public class LoanProduct {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -33,14 +31,12 @@ public class LoanProduct {
     @Column(nullable = false)
     private int maxTermMonths;
 
-    /** Годишен лихвен процент, напр. 18.00 означава 18%. */
     @Column(nullable = false, precision = 5, scale = 2)
     private BigDecimal annualInterestRate;
 
     @Column(nullable = false)
     private boolean active = true;
 
-    /** Many-to-Many: един продукт може да участва в много промоции. */
     @ManyToMany(mappedBy = "products")
     private Set<Promotion> promotions = new HashSet<>();
 

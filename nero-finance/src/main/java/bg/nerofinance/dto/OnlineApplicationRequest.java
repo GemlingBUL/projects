@@ -7,7 +7,6 @@ import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
 
-/** Онлайн заявка от сайта: данни за клиента + желан кредит в една стъпка. */
 public record OnlineApplicationRequest(
         @NotNull @Valid
         ClientRequest client,

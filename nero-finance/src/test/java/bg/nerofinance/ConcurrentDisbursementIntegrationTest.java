@@ -26,14 +26,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * Integration тест за конкурентен достъп - аналогът на примера с "последния продукт":
- * два служителя натискат "Изплати" в един и същи момент.
- */
 @SpringBootTest
 @ActiveProfiles("test")
 class ConcurrentDisbursementIntegrationTest {
-
     @Autowired LoanService loanService;
     @Autowired ClientRepository clientRepository;
     @Autowired LoanProductRepository productRepository;
@@ -44,14 +39,14 @@ class ConcurrentDisbursementIntegrationTest {
         LoanProduct product = createProduct("Паралелен тест 1");
         Long loanA = approvedLoan(product, "0877000001");
         Long loanB = approvedLoan(product, "0877000002");
-        setCash("1000"); // стига само за един кредит от 800
+        setCash("1000");
 
         Result result = runAtTheSameTime(List.of(loanA, loanB));
 
         assertThat(result.successes.get()).isEqualTo(1);
         assertThat(result.errors).hasSize(1);
         assertThat(result.errors.peek()).isInstanceOf(InsufficientCashException.class);
-        assertThat(cashBalance()).isEqualByComparingTo("200"); // никога на минус
+        assertThat(cashBalance()).isEqualByComparingTo("200");
     }
 
     @Test
@@ -64,15 +59,12 @@ class ConcurrentDisbursementIntegrationTest {
 
         assertThat(result.successes.get()).isEqualTo(1);
         assertThat(result.errors).hasSize(1);
-        assertThat(cashBalance()).isEqualByComparingTo("4200"); // изплатени са само 800, не 1600
+        assertThat(cashBalance()).isEqualByComparingTo("4200");
     }
-
-    // ------------------------------------------------------------------ помощни
 
     private record Result(AtomicInteger successes, Queue<Throwable> errors) {
     }
 
-    /** Пуска изплащанията в отделни нишки, които стартират точно в един и същи момент. */
     private Result runAtTheSameTime(List<Long> loanIds) throws InterruptedException {
         ExecutorService pool = Executors.newFixedThreadPool(loanIds.size());
         CountDownLatch startSignal = new CountDownLatch(1);

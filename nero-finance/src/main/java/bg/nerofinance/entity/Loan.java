@@ -7,26 +7,21 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Кредит - от подаването на заявката до пълното погасяване. */
 @Entity
 @Table(name = "loans")
 public class Loan {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Many-to-One: един клиент може да има много кредити. */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "client_id")
     private Client client;
 
-    /** Many-to-One: много кредити са по един и същ продукт. */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "product_id")
     private LoanProduct product;
 
-    /** Приложената промоция (ако има такава). */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "promotion_id")
     private Promotion promotion;
@@ -37,7 +32,6 @@ public class Loan {
     @Column(nullable = false)
     private int termMonths;
 
-    /** Реалната лихва след промоцията. */
     @Column(nullable = false, precision = 5, scale = 2)
     private BigDecimal annualInterestRate;
 
@@ -60,7 +54,6 @@ public class Loan {
 
     private LocalDateTime disbursedAt;
 
-    /** Optimistic locking: пречи двама служители едновременно да променят един и същ кредит. */
     @Version
     private Long version;
 
@@ -73,7 +66,6 @@ public class Loan {
         installments.add(installment);
     }
 
-    /** Колко още остава да се плати (сума от неплатените части на вноските). */
     public BigDecimal getRemainingAmount() {
         return installments.stream()
                 .map(Installment::getRemaining)

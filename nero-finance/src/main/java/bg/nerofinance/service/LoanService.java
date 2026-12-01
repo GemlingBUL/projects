@@ -21,17 +21,11 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-/**
- * Основната бизнес логика: подаване, одобрение, изплащане и погасяване на кредити.
- */
 @Service
 public class LoanService {
-
-    /** Статуси, при които клиентът "има кредит" и не може да подаде нова заявка. */
     static final Set<LoanStatus> ACTIVE_STATUSES =
             EnumSet.of(LoanStatus.SUBMITTED, LoanStatus.APPROVED, LoanStatus.DISBURSED, LoanStatus.OVERDUE);
 
-    /** Месечната вноска може да е най-много 40% от месечния доход. */
     static final BigDecimal MAX_PAYMENT_TO_INCOME = new BigDecimal("0.40");
 
     private final LoanRepository loanRepository;
@@ -58,16 +52,12 @@ public class LoanService {
         this.loanMapper = loanMapper;
     }
 
-    // ------------------------------------------------------------------ 1. Подаване
-
-    /** Заявка от служител за съществуващ клиент. */
     @Transactional
     public LoanResponse submit(LoanRequest request) {
         Client client = clientService.getEntity(request.clientId());
         return createLoan(client, request.productId(), request.amount(), request.termMonths());
     }
 
-    /** Онлайн заявка от сайта: клиентът се създава (или обновява) и заявката се подава наведнъж. */
     @Transactional
     public LoanResponse submitOnline(OnlineApplicationRequest request) {
         Client client = clientService.findOrCreate(request.client());
@@ -100,11 +90,6 @@ public class LoanService {
         return loanMapper.toResponse(loanRepository.save(loan));
     }
 
-    // ------------------------------------------------------------------ 2. Одобрение / отказ
-
-    /**
-     * Автоматична проверка (скоринг): ако вноската е над 40% от дохода - отказ, иначе одобрение.
-     */
     @Transactional
     public LoanResponse approve(Long loanId) {
         Loan loan = getEntity(loanId);
@@ -124,7 +109,6 @@ public class LoanService {
         return loanMapper.toResponse(loan);
     }
 
-    /** Ръчен отказ от служител. */
     @Transactional
     public LoanResponse reject(Long loanId, String reason) {
         Loan loan = getEntity(loanId);
@@ -135,18 +119,10 @@ public class LoanService {
         return loanMapper.toResponse(loan);
     }
 
-    // ------------------------------------------------------------------ 3. Изплащане (конкурентен достъп)
-
-    /**
-     * Изплаща одобрен кредит от касата и създава погасителния план.
-     *
-     * ВАЖНО: първо заключваме касата и чак след това четем кредита.
-     * Ако двама служители натиснат "Изплати" едновременно, вторият чака първия.
-     * Когато продължи, вижда новия баланс на касата и новия статус на кредита,
-     * така че парите не могат да бъдат изплатени два пъти, а касата не може да отиде на минус.
-     */
     @Transactional
     public LoanResponse disburse(Long loanId) {
+        // Lock the cash desk before reading the loan, so concurrent disbursements are serialized
+        // and the second one sees the updated balance and loan status.
         CashDesk desk = cashDeskService.lockMain();
         Loan loan = getEntity(loanId);
         requireStatus(loan, LoanStatus.APPROVED);
@@ -166,9 +142,6 @@ public class LoanService {
         return loanMapper.toResponse(loan);
     }
 
-    // ------------------------------------------------------------------ 4. Плащане
-
-    /** Клиентът внася пари. Те погасяват първо най-старата неплатена вноска. */
     @Transactional
     public LoanResponse pay(Long loanId, BigDecimal amount) {
         CashDesk desk = cashDeskService.lockMain();
@@ -206,17 +179,12 @@ public class LoanService {
         }
     }
 
-    // ------------------------------------------------------------------ 5. Просрочие (вика се от scheduler-а)
-
-    /** Маркира като OVERDUE всички кредити с неплатена вноска с минал падеж. Връща броя им. */
     @Transactional
     public int markOverdueLoans(LocalDate today) {
         List<Loan> loans = loanRepository.findLoansThatBecameOverdue(today);
         loans.forEach(loan -> loan.setStatus(LoanStatus.OVERDUE));
         return loans.size();
     }
-
-    // ------------------------------------------------------------------ Четене
 
     @Transactional(readOnly = true)
     public LoanResponse getById(Long loanId) {
@@ -225,7 +193,7 @@ public class LoanService {
 
     @Transactional(readOnly = true)
     public List<LoanResponse> getByClient(Long clientId) {
-        clientService.getEntity(clientId); // 404, ако клиентът не съществува
+        clientService.getEntity(clientId);
         return loanRepository.findByClientIdOrderByCreatedAtDesc(clientId).stream()
                 .map(loanMapper::toResponse)
                 .toList();
@@ -246,8 +214,6 @@ public class LoanService {
         BigDecimal total = loanRepository.sumDisbursedBetween(from.atStartOfDay(), to.plusDays(1).atStartOfDay());
         return new DisbursedReport(from, to, total == null ? BigDecimal.ZERO : total);
     }
-
-    // ------------------------------------------------------------------ Помощни
 
     private Loan getEntity(Long loanId) {
         return loanRepository.findById(loanId).orElseThrow(() -> new NotFoundException("Кредит", loanId));

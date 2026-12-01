@@ -22,15 +22,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Integration тест на бизнес сценарий: пуска цялото приложение (с истинска H2 база)
- * и минава през HTTP заявки целия живот на един кредит.
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class LoanFlowIntegrationTest {
-
     @Autowired MockMvc mvc;
     @Autowired CashDeskRepository cashDeskRepository;
     @Autowired LoanService loanService;
@@ -40,7 +35,6 @@ class LoanFlowIntegrationTest {
         setCash("10000");
         long productId = createProduct("Продукт за сценарий");
 
-        // 1. Онлайн заявка от сайта
         String application = """
                 {"client": {"firstName": "Георги", "lastName": "Димитров", "phone": "0877111222",
                             "email": "georgi@example.com", "monthlyIncome": 2000},
@@ -52,16 +46,13 @@ class LoanFlowIntegrationTest {
                 .andReturn().getResponse().getContentAsString();
         long loanId = ((Number) JsonPath.read(created, "$.id")).longValue();
 
-        // 2. Втора заявка от същия клиент не е позволена, докато първата е активна
         post("/api/loans/online-application", application)
                 .andExpect(status().isConflict());
 
-        // 3. Одобрение (вноска ~408 EUR < 40% от 2000 EUR)
         post("/api/loans/" + loanId + "/approve", "")
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("APPROVED"));
 
-        // 4. Изплащане от касата
         String disbursed = post("/api/loans/" + loanId + "/disburse", "")
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("DISBURSED"))
@@ -74,19 +65,15 @@ class LoanFlowIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(3));
 
-        // 5. Повторно изплащане на същия кредит -> 409
         post("/api/loans/" + loanId + "/disburse", "").andExpect(status().isConflict());
 
-        // 6. Плащане на повече от остатъка -> 400
         post("/api/loans/" + loanId + "/payments", "{\"amount\": " + total.add(BigDecimal.ONE) + "}")
                 .andExpect(status().isBadRequest());
 
-        // 7. Първа вноска
         post("/api/loans/" + loanId + "/payments", "{\"amount\": " + monthly + "}")
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("DISBURSED"));
 
-        // 8. Остатъкът наведнъж -> кредитът е погасен
         BigDecimal rest = total.subtract(monthly);
         post("/api/loans/" + loanId + "/payments", "{\"amount\": " + rest + "}")
                 .andExpect(status().isOk())
@@ -111,7 +98,6 @@ class LoanFlowIntegrationTest {
         post("/api/loans/" + loanId + "/approve", "");
         post("/api/loans/" + loanId + "/disburse", "");
 
-        // Симулираме, че scheduler-ът се изпълнява след 40 дни
         int marked = loanService.markOverdueLoans(LocalDate.now().plusDays(40));
         assertThat(marked).isGreaterThanOrEqualTo(1);
 
@@ -148,8 +134,6 @@ class LoanFlowIntegrationTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.message").value("Кредит с id 999999 не е намерен"));
     }
-
-    // ------------------------------------------------------------------ помощни
 
     private ResultActions post(String url, String json) throws Exception {
         return mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post(url)

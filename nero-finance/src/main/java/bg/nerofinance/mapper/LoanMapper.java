@@ -10,7 +10,6 @@ import java.math.BigDecimal;
 
 @Component
 public class LoanMapper {
-
     public LoanResponse toResponse(Loan loan) {
         return new LoanResponse(
                 loan.getId(),
@@ -40,7 +39,6 @@ public class LoanMapper {
                 installment.isPaid());
     }
 
-    /** Остатък има смисъл само след като парите са изплатени. */
     private BigDecimal remaining(Loan loan) {
         return switch (loan.getStatus()) {
             case DISBURSED, OVERDUE, REPAID -> loan.getRemainingAmount();

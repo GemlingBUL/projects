@@ -7,10 +7,8 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 
-/** Фонова задача: всяка нощ проверява за просрочени кредити. */
 @Component
 public class OverdueLoanScheduler {
-
     private static final Logger log = LoggerFactory.getLogger(OverdueLoanScheduler.class);
 
     private final LoanService loanService;

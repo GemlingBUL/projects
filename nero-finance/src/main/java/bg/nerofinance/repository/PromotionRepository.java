@@ -9,11 +9,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface PromotionRepository extends JpaRepository<Promotion, Long> {
-
-    /**
-     * Custom @Query: активните днес промоции за даден продукт, най-изгодната е първа.
-     * Използва се автоматично при подаване на заявка за кредит.
-     */
     @Query("""
             select pr from Promotion pr join pr.products p
             where p.id = :productId

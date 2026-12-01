@@ -4,14 +4,9 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 
-/**
- * Касата на офиса. Кредит може да се изплати само ако в касата има достатъчно пари.
- * Тук е конкурентният достъп: двама служители не бива да изплатят повече пари, отколкото има.
- */
 @Entity
 @Table(name = "cash_desks")
 public class CashDesk {
-
     public static final String MAIN = "MAIN";
 
     @Id

@@ -5,21 +5,17 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** Една вноска от погасителния план. */
 @Entity
 @Table(name = "installments")
 public class Installment {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Many-to-One: много вноски към един кредит. */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "loan_id")
     private Loan loan;
 
-    /** Пореден номер: 1, 2, 3 ... */
     @Column(nullable = false)
     private int number;
 
@@ -48,7 +44,6 @@ public class Installment {
         return amount.subtract(paidAmount);
     }
 
-    /** Плаща част или цялата вноска. Връща колко пари са останали неизползвани. */
     public BigDecimal pay(BigDecimal money) {
         BigDecimal toPay = money.min(getRemaining());
         paidAmount = paidAmount.add(toPay);

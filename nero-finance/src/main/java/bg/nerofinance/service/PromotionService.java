@@ -17,7 +17,6 @@ import java.util.List;
 
 @Service
 public class PromotionService {
-
     private final PromotionRepository promotionRepository;
     private final LoanProductRepository productRepository;
     private final PromotionMapper promotionMapper;

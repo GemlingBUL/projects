@@ -6,10 +6,8 @@ import io.swagger.v3.oas.models.info.Info;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/** Заглавие и описание на Swagger страницата: http://localhost:8080/swagger-ui.html */
 @Configuration
 public class OpenApiConfig {
-
     @Bean
     public OpenAPI neroFinanceOpenApi() {
         return new OpenAPI().info(new Info()

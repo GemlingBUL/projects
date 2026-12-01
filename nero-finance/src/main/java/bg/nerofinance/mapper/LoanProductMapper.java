@@ -7,7 +7,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class LoanProductMapper {
-
     public LoanProduct toEntity(LoanProductRequest request) {
         LoanProduct product = new LoanProduct();
         updateEntity(product, request);

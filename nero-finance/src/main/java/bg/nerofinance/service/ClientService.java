@@ -16,7 +16,6 @@ import java.util.List;
 
 @Service
 public class ClientService {
-
     private final ClientRepository clientRepository;
     private final ClientMapper clientMapper;
 
@@ -48,7 +47,6 @@ public class ClientService {
         return clientMapper.toResponse(client);
     }
 
-    /** Използва се при онлайн заявка: ако клиентът съществува (по телефон) - обновяваме данните му. */
     @Transactional
     public Client findOrCreate(ClientRequest request) {
         String phone = ClientMapper.normalizePhone(request.phone());

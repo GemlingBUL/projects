@@ -10,7 +10,6 @@ import java.math.BigDecimal;
 
 @Service
 public class CashDeskService {
-
     private final CashDeskRepository cashDeskRepository;
 
     public CashDeskService(CashDeskRepository cashDeskRepository) {
@@ -24,7 +23,6 @@ public class CashDeskService {
         return new CashDeskResponse(desk.getName(), desk.getBalance());
     }
 
-    /** Захранване на касата (напр. сутрин се внасят пари). */
     @Transactional
     public CashDeskResponse deposit(BigDecimal amount) {
         CashDesk desk = lockMain();
@@ -32,10 +30,6 @@ public class CashDeskService {
         return new CashDeskResponse(desk.getName(), desk.getBalance());
     }
 
-    /**
-     * Заключва главната каса за текущата транзакция.
-     * Ако касата още не съществува, я създава.
-     */
     @Transactional
     public CashDesk lockMain() {
         return cashDeskRepository.findByNameForUpdate(CashDesk.MAIN)

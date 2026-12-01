@@ -15,7 +15,6 @@ import java.util.List;
 @RequestMapping("/api/promotions")
 @Tag(name = "Промоции")
 public class PromotionController {
-
     private final PromotionService promotionService;
 
     public PromotionController(PromotionService promotionService) {

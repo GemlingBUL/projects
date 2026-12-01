@@ -17,7 +17,6 @@ import java.util.List;
 @RequestMapping("/api/clients")
 @Tag(name = "Клиенти")
 public class ClientController {
-
     private final ClientService clientService;
     private final LoanService loanService;
 

@@ -6,7 +6,6 @@ import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
 
-/** Заявка за кредит от вече регистриран клиент (използва се от служителите). */
 public record LoanRequest(
         @NotNull(message = "Клиентът е задължителен")
         Long clientId,

@@ -7,11 +7,9 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
-/** Маркетингова промоция, която намалява лихвата на един или няколко продукта. */
 @Entity
 @Table(name = "promotions")
 public class Promotion {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -22,7 +20,6 @@ public class Promotion {
     @Column(length = 1000)
     private String description;
 
-    /** С колко процента се намалява лихвата, напр. 50 = половин лихва. */
     @Column(nullable = false, precision = 5, scale = 2)
     private BigDecimal discountPercent;
 
@@ -32,7 +29,6 @@ public class Promotion {
     @Column(nullable = false)
     private LocalDate validTo;
 
-    /** Many-to-Many: една промоция важи за много продукти. Тази страна е "собственик" на връзката. */
     @ManyToMany
     @JoinTable(
             name = "promotion_products",

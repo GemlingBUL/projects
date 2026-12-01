@@ -5,11 +5,9 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-/** Клиент на офиса. */
 @Entity
 @Table(name = "clients")
 public class Client {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -25,7 +23,6 @@ public class Client {
 
     private String email;
 
-    /** Месечен доход в EUR - използва се при одобрението на кредит. */
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal monthlyIncome;
 
